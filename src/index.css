@@ -1,0 +1,410 @@
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: "Outfit", sans-serif;
+  list-style: none;
+  box-sizing: border-box;
+  background: #000;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+nav {
+  position: fixed;
+  z-index: 100;
+  height: 8vh;
+  width: 96%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+nav .nav-links ul {
+  display: flex;
+  flex-direction: row;
+}
+
+nav .nav-links ul li {
+  padding: 0 4px;
+  list-style: none;
+}
+
+nav .nav-links ul li img {
+  transform: scale(0.45);
+}
+
+section {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg img {
+  width: 110vw;
+  height: 110vh;
+  filter: brightness(0.6);
+}
+
+.hero-rock {
+  position: absolute !important;
+  left: 10vw !important;
+  top: 20vh !important;
+}
+
+.hero-rock img {
+  width: 40%;
+  filter: brightness(0.5);
+}
+
+/* Parallax Layers must be full size for centering to work */
+.hero-earth,
+.hero-text {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.hero-earth-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-text h1 {
+  /* font-family: "AlphaCentauri" !important; */
+  /* Fallback font */
+  font-family: "Orbitron", sans-serif;
+  font-size: 5vw;
+  color: #fff;
+  letter-spacing: 20px;
+  position: absolute;
+  top: 38%;
+  /* Moved up further */
+  left: 45%;
+  /* Moved more left */
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  /* Prevent wrapping */
+  z-index: 10;
+  /* Ensure on top */
+  width: auto;
+}
+
+.hero-earth img {
+  width: 400px;
+  height: 400px;
+  position: absolute;
+  left: 75%;
+  /* Moved even further right */
+  top: 35%;
+  /* Moved up */
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  filter: brightness(0.7);
+}
+
+.hero-mid {
+  left: -150px !important;
+  bottom: -100px !important;
+  top: unset !important;
+}
+
+.hero-mid img {
+  width: 100%;
+  z-index: 2;
+  left: -20px;
+  top: 20vh !important;
+  filter: brightness(0.8);
+}
+
+.hero-fore {
+  right: -50px !important;
+  bottom: -200px !important;
+  top: 0px !important;
+  left: unset !important;
+}
+
+.hero-fore img {
+  width: 400px;
+  height: 110vh;
+  z-index: 3;
+  filter: brightness(0.5);
+}
+
+/* Global Star Animation Styles */
+.star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  animation: twinkle var(--star-duration, 3s) ease-in-out infinite;
+  opacity: var(--star-opacity, 0.8);
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+}
+
+/* SWIPER */
+
+#sectiontwo {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.rockbg1 {
+  position: absolute;
+  transform: scale(0.2);
+  filter: brightness(0.2);
+  top: 20vh;
+  left: 0;
+  z-index: 1;
+}
+
+.planet-links {
+  width: 95%;
+  height: 5vh;
+  color: #fff;
+  position: absolute;
+  position: absolute;
+  right: 20px;
+  /* Move to right side for vertical nav */
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  /* Vertical list */
+  justify-content: center;
+  list-style: none;
+  width: auto;
+  height: auto;
+  gap: 20px;
+}
+
+.planet-links .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  opacity: 0.2;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.planet-links .swiper-pagination-bullet-active {
+  background: #fff;
+  opacity: 1;
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* 
+.swiper-pagination-clickable .swiper-pagination-bullet {
+  background: transparent;
+} 
+*/
+
+.swiper-container {
+  /* position: absolute; */
+  /* top: 50%; */
+  /* transform: translateY(-50%); */
+  /* padding: 50px 0; */
+  height: 100vh;
+  width: 100%;
+}
+
+.swiper-wrapper {
+  transition-delay: 0.5s;
+}
+
+.swiper-slide {
+  height: 100vh !important;
+  width: 100% !important;
+  background: transparent;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  /* Prevent wrapping */
+  /* Split screen */
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Container for text elements to manage them easily */
+.slide-content-wrapper {
+  position: relative;
+  flex: 1;
+  /* Take up half space */
+  min-width: 0;
+  /* Allow shrinking */
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  padding-left: 10%;
+  /* Spacing from screen edge */
+  z-index: 10;
+}
+
+/* Image container */
+/* Image container */
+.slide-img-wrapper {
+  flex: 1;
+  /* Take up half space */
+  min-width: 0;
+  /* Allow shrinking */
+  height: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+  /* Ensure on top */
+}
+
+/* Legacy background images removed */
+
+.slide-img {
+  width: 80%;
+  height: auto;
+  max-height: 80%;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  opacity: 1;
+  /* Default opacity */
+}
+
+.slide-number {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  top: auto;
+  left: auto;
+}
+
+.slide-number p {
+  font-size: 80px;
+  /* Larger title */
+  font-weight: 900;
+  font-family: "Orbitron", sans-serif;
+  color: #fff;
+  position: relative;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+.slide-detail {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 80%;
+  height: auto;
+  margin-bottom: 30px;
+}
+
+.slide-detail p {
+  font-size: 16px;
+  color: #ccc;
+  /* Slightly softer white */
+  position: relative;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 600px;
+}
+
+.slide-detail-facts {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  color: #fff;
+}
+
+.slide-detail-facts div {
+  display: flex;
+  flex-direction: column;
+  /* Stack facts vertically or horizontal? Let's do horizontal but clean */
+  gap: 20px;
+}
+
+.slide-detail-facts div h5 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.slide-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 1;
+  /* Behind everything */
+  width: 100%;
+  height: auto;
+  opacity: 0.05 !important;
+  /* Very subtle background number */
+  pointer-events: none;
+}
+
+.slide-text h4 {
+  color: #fff;
+  font-size: 300px;
+  /* Massive background number */
+  position: relative;
+  margin: 0;
+  line-height: 1;
+}
+
+.slide-text h4 span {
+  position: absolute;
+}
